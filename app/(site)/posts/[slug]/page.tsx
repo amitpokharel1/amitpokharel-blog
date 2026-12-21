@@ -1,3 +1,4 @@
+import { contentLang } from "@/lib/language";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -69,11 +70,17 @@ export default async function PostPage({ params }: Params) {
             </time>
             {post.tags?.length ? ` — ${post.tags.join(", ")}` : ""}
           </p>
-          <h1 className="display mt-5 max-w-5xl text-[clamp(2.5rem,8vw,6rem)]">
+          <h1
+            lang={contentLang(post.title)}
+            className="display mt-5 max-w-5xl text-[clamp(2.5rem,8vw,6rem)]"
+          >
             {post.title}
           </h1>
           {post.excerpt ? (
-            <p className="mt-7 max-w-2xl text-2xl leading-snug text-ink-2">
+            <p
+              lang={contentLang(post.excerpt)}
+              className="mt-7 max-w-2xl text-2xl leading-snug text-ink-2"
+            >
               {post.excerpt}
             </p>
           ) : null}

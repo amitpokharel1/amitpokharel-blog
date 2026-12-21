@@ -1,5 +1,6 @@
 ﻿"use client";
 /* eslint-disable @next/next/no-img-element */
+import { contentLang } from "@/lib/language";
 import { useState, useRef, useEffect } from "react";
 import type { Video, PostListItem } from "@/sanity/lib/queries";
 import { videoID } from "@/lib/video";
@@ -96,7 +97,9 @@ export function Gallery({
             </button>
           )}
         </div>
-        <h3 aria-live="polite">{v.title}</h3>
+        <h3 aria-live="polite" lang={contentLang(v.title)}>
+          {v.title}
+        </h3>
         <a href={v.url} target="_blank" rel="noopener noreferrer">
           Watch on YouTube ↗
         </a>
@@ -113,7 +116,7 @@ export function Gallery({
             }}
           >
             <img src={thumbnail(item.url)} alt="" />
-            <strong>{item.title}</strong>
+            <strong lang={contentLang(item.title)}>{item.title}</strong>
           </button>
         ))}
       </div>
@@ -153,8 +156,8 @@ export function Writing({
                     alt={p.mainImage?.alt || ""}
                   />
                 )}
-                <strong>{p.title}</strong>
-                {p.excerpt && <p>{p.excerpt}</p>}
+                <strong lang={contentLang(p.title)}>{p.title}</strong>
+                {p.excerpt && <p lang={contentLang(p.excerpt)}>{p.excerpt}</p>}
               </div>
               <span>→</span>
             </Link>
@@ -312,7 +315,7 @@ export function Demo({
         <img alt="" src={script ? "/mic.svg" : "/graph.svg"} />
       </button>
       <b>{script ? "On air" : "In the data"}</b>
-      <h3>{title}</h3>
+      <h3 lang={contentLang(title)}>{title}</h3>
       <p>{description}</p>
       <button data-open onClick={launch}>
         {action} →

@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { contentLang } from "@/lib/language";
 import { portfolio, pageInfo } from "@/lib/portfolio";
 import { urlFor } from "@/sanity/lib/image";
 import { Demo } from "@/components/Interactive";
@@ -55,8 +56,8 @@ export default async function Work() {
                     />
                   )}
                   <small>{p.category}</small>
-                  <h3>{p.title}</h3>
-                  <p>{p.description}</p>
+                  <h3 lang={contentLang(p.title)}>{p.title}</h3>
+                  <p lang={contentLang(p.description)}>{p.description}</p>
                   {p.url && (
                     <a href={p.url} target="_blank" rel="noopener noreferrer">
                       View project ↗

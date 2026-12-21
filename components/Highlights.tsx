@@ -1,3 +1,4 @@
+import { contentLang } from "@/lib/language";
 import { ExternalImage } from "./ExternalImage"; /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { portfolio } from "@/lib/portfolio";
@@ -62,7 +63,7 @@ export default async function Highlights() {
                   <img src={thumbnail(v.url)} alt="" loading="lazy" />
                   <span aria-hidden>▶</span>
                 </div>
-                <h3>{v.title}</h3>
+                <h3 lang={contentLang(v.title)}>{v.title}</h3>
               </Link>
             ))}
           </div>
@@ -87,7 +88,7 @@ export default async function Highlights() {
                   <ExternalImage url={p.url} />
                   <div className="story-copy">
                     <small>Published elsewhere</small>
-                    <h3>
+                    <h3 lang={contentLang(p.title)}>
                       {p.title} <span aria-hidden="true">↗</span>
                     </h3>
                     <p>
@@ -119,8 +120,10 @@ export default async function Highlights() {
                     </div>
                   )}
                   {p.publishedAt && <small>{formatDate(p.publishedAt)}</small>}
-                  <h3>{p.title}</h3>
-                  {p.excerpt && <p>{p.excerpt}</p>}
+                  <h3 lang={contentLang(p.title)}>{p.title}</h3>
+                  {p.excerpt && (
+                    <p lang={contentLang(p.excerpt)}>{p.excerpt}</p>
+                  )}
                 </Link>
               ),
             )}
@@ -153,8 +156,10 @@ export default async function Highlights() {
                     </div>
                   )}
                   {p.category && <small>{p.category}</small>}
-                  <h3>{p.title}</h3>
-                  {p.description && <p>{p.description}</p>}
+                  <h3 lang={contentLang(p.title)}>{p.title}</h3>
+                  {p.description && (
+                    <p lang={contentLang(p.description)}>{p.description}</p>
+                  )}
                 </Link>
               ))}
             </div>

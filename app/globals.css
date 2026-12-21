@@ -25,9 +25,8 @@
   --color-signal: var(--signal);
   --color-signal-deep: var(--signal-deep);
 
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Newsreader", ui-serif, Georgia, serif;
-  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-display: "Noto Serif", "Noto Serif Devanagari", Georgia, serif;
+  --font-body: "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -68,7 +67,7 @@ a { color: inherit; }
 
 /* ---- Dateline / label ---- */
 .label {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -92,7 +91,7 @@ a { color: inherit; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -111,6 +110,7 @@ a { color: inherit; }
    Article body — magazine reading
    ============================================================ */
 .article {
+  font-family: var(--font-display);
   font-size: 1.2rem;
   line-height: 1.62;
   color: var(--ink-2);
@@ -119,7 +119,7 @@ a { color: inherit; }
 .article p { text-wrap: pretty; }
 
 /* Drop cap on the opening paragraph */
-.article--lead > p:first-of-type::first-letter {
+.article--lead > p:first-of-type:not(:lang(ne))::first-letter {
   float: left;
   font-family: var(--font-display);
   font-weight: 800;
@@ -134,8 +134,8 @@ a { color: inherit; }
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 2rem;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
   color: var(--ink);
   margin-top: 1.9em;
 }
@@ -182,14 +182,14 @@ a { color: inherit; }
 .article ol { list-style: decimal; }
 .article li + li { margin-top: 0.4em; }
 .article code {
-  font-family: var(--font-mono);
+  font-family: ui-monospace, monospace;
   font-size: 0.82em;
   background: var(--paper-2);
   padding: 0.12em 0.35em;
 }
 .article figure img { width: 100%; height: auto; }
 .article figcaption {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -203,3 +203,7 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+.article p {line-height:1.8}
+.article p:lang(ne) {font-size:1.32rem;line-height:1.95}
+.article :is(h2,h3,h4,blockquote):lang(ne) {letter-spacing:normal;line-height:1.58}

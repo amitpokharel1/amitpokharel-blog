@@ -1,3 +1,4 @@
+import { contentLang } from "@/lib/language";
 import { ExternalImage } from "./ExternalImage";
 import type { Article } from "@/sanity/lib/queries";
 export function Elsewhere({ items }: { items: Article[] }) {
@@ -11,7 +12,7 @@ export function Elsewhere({ items }: { items: Article[] }) {
             <ExternalImage url={a.url} />
             <div className="story-copy">
               <small>{a.publisher}</small>
-              <strong>{a.title}</strong>
+              <strong lang={contentLang(a.title)}>{a.title}</strong>
             </div>
             <span>↗</span>
           </a>
