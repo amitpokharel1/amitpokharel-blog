@@ -1,3 +1,4 @@
+import { ExternalImage } from "./ExternalImage";
 import type { Article } from "@/sanity/lib/queries";
 export function Elsewhere({ items }: { items: Article[] }) {
   const articles = items.filter((a) => a.url?.startsWith("https://"));
@@ -7,8 +8,11 @@ export function Elsewhere({ items }: { items: Article[] }) {
       <div className="publications">
         {articles.map((a, i) => (
           <a key={i} href={a.url} target="_blank" rel="noopener noreferrer">
-            <small>{a.publisher}</small>
-            <strong>{a.title}</strong>
+            <ExternalImage url={a.url} />
+            <div className="story-copy">
+              <small>{a.publisher}</small>
+              <strong>{a.title}</strong>
+            </div>
             <span>↗</span>
           </a>
         ))}

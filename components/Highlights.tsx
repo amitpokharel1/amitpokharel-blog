@@ -1,4 +1,4 @@
-﻿/* eslint-disable @next/next/no-img-element */
+import { ExternalImage } from "./ExternalImage"; /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { portfolio } from "@/lib/portfolio";
 import { videoID, thumbnail } from "@/lib/video";
@@ -75,27 +75,34 @@ export default async function Highlights() {
               p._type === "externalArticle" ? (
                 <a
                   key={p._id}
-                  className="teaser offsite"
+                  className={
+                    posts.length === 1
+                      ? "teaser offsite solo"
+                      : "teaser offsite"
+                  }
                   href={p.url}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <small>Published elsewhere</small>
-                  <h3>
-                    {p.title} <span aria-hidden="true">↗</span>
-                  </h3>
-                  <p>
-                    {p.publisher}
-                    {p.publishedAt && (
-                      <>
-                        {" "}
-                        ·{" "}
-                        <time dateTime={p.publishedAt}>
-                          {formatDate(p.publishedAt + "T00:00:00")}
-                        </time>
-                      </>
-                    )}
-                  </p>
+                  <ExternalImage url={p.url} />
+                  <div className="story-copy">
+                    <small>Published elsewhere</small>
+                    <h3>
+                      {p.title} <span aria-hidden="true">↗</span>
+                    </h3>
+                    <p>
+                      {p.publisher}
+                      {p.publishedAt && (
+                        <>
+                          {" "}
+                          ·{" "}
+                          <time dateTime={p.publishedAt}>
+                            {formatDate(p.publishedAt + "T00:00:00")}
+                          </time>
+                        </>
+                      )}
+                    </p>
+                  </div>
                 </a>
               ) : (
                 <Link key={p._id} className="teaser" href={"/posts/" + p.slug}>
