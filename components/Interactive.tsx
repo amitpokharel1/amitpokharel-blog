@@ -15,26 +15,9 @@ export function Clock() {
       minute: "2-digit",
     });
     const tick = () => set(format.format(new Date()));
-    const update = () => {
-      const bar = document.getElementById("progress");
-      if (bar)
-        bar.style.transform =
-          "scaleX(" +
-          scrollY /
-            Math.max(1, document.documentElement.scrollHeight - innerHeight) +
-          ")";
-    };
     tick();
-    update();
-    const interval = setInterval(tick, 10000),
-      observer = new ResizeObserver(update);
-    observer.observe(document.body);
-    addEventListener("scroll", update);
-    return () => {
-      clearInterval(interval);
-      observer.disconnect();
-      removeEventListener("scroll", update);
-    };
+    const interval = setInterval(tick, 10000);
+    return () => clearInterval(interval);
   }, []);
   return <time id="clock">{time && " / " + time}</time>;
 }
@@ -137,7 +120,11 @@ export function Gallery({ videos }: { videos: Video[] }) {
   );
 }
 
-export function Writing({ posts }: { posts: PostListItem[] }) {
+export function Writing({
+  posts,
+}: {
+  posts: (PostListItem & { cover?: string })[];
+}) {
   const [tag, set] = useState("");
   const tags = Array.from(new Set(posts.flatMap((p) => p.tags || [])));
   return (
@@ -154,19 +141,25 @@ export function Writing({ posts }: { posts: PostListItem[] }) {
       <div id="publications">
         {posts
           .filter((p) => !tag || p.tags?.includes(tag))
-          .map((p) => (
+          .map((p, index) => (
             <Link key={p._id} href={"/posts/" + p.slug}>
               <small>{p.tags?.[0] || "Blog"}</small>
-              <strong>{p.title}</strong>
+              <div>
+                {index === 0 && p.cover && (
+                  <img
+                    className="lead-image"
+                    src={p.cover}
+                    alt={p.mainImage?.alt || ""}
+                  />
+                )}
+                <strong>{p.title}</strong>
+                {p.excerpt && <p>{p.excerpt}</p>}
+              </div>
               <span>→</span>
             </Link>
           ))}
       </div>
-      {posts.length > 0 ? (
-        <Link href="/blog">All posts →</Link>
-      ) : (
-        <p>No posts published yet.</p>
-      )}
+      {!posts.length && <p>No posts published yet.</p>}
     </>
   );
 }
@@ -317,7 +310,7 @@ export function Demo({
       <button className="poster" onClick={launch} aria-label={action}>
         <img alt="" src={script ? "/mic.svg" : "/graph.svg"} />
       </button>
-      <b>{script ? "01 / On air" : "02 / In the data"}</b>
+      <b>{script ? "On air" : "In the data"}</b>
       <h3>{title}</h3>
       <p>{description}</p>
       <button data-open onClick={launch}>

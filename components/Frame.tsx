@@ -1,6 +1,18 @@
+﻿"use client";
 import Link from "next/link";
-import { CopyEmail } from "./Interactive";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect } from "react";
 import type { Settings } from "@/sanity/lib/queries";
+
+const legacy: Record<string, string> = {
+  "#work": "/work",
+  "#videos": "/videos",
+  "#writing": "/blog",
+  "#elsewhere": "/blog#elsewhere",
+  "#about": "/about",
+  "#contact": "/contact",
+};
+
 export function Header({
   first,
   last,
@@ -12,26 +24,62 @@ export function Header({
   work: boolean;
   videos: boolean;
 }) {
+  const path = usePathname(),
+    router = useRouter();
+  const current = path.startsWith("/posts/") ? "/blog" : path;
+  useEffect(() => {
+    function redirect() {
+      const route = legacy[location.hash];
+      if (location.pathname === "/" && route) router.replace(route);
+    }
+    redirect();
+    addEventListener("hashchange", redirect);
+    return () => removeEventListener("hashchange", redirect);
+  }, [router, path]);
   return (
-    <header>
-      <Link className="mark" href="/#top" aria-label="Home">
+    <header className="site-header">
+      <div id="progress" aria-hidden />
+      <Link
+        href="/"
+        className="mark"
+        aria-label="Home"
+        aria-current={current === "/" ? "page" : undefined}
+      >
         {first[0]}
         {last[0]}
         <span>.</span>
       </Link>
-      <nav>
-        {work && <Link href="/#work">Work</Link>}
-        {videos && <Link href="/#videos">Videos</Link>}
-        <Link href="/#writing">Writing</Link>
-        <Link href="/#about">About</Link>
+      <nav aria-label="Main">
+        {[
+          ["/work", "Work"],
+          ["/videos", "Videos"],
+          ["/blog", "Writing"],
+          ["/about", "About"],
+        ]
+          .filter(([url]) =>
+            url === "/work" ? work : url === "/videos" ? videos : true,
+          )
+          .map(([url, label]) => (
+            <Link
+              key={url}
+              href={url}
+              aria-current={current === url ? "page" : undefined}
+            >
+              {label}
+            </Link>
+          ))}
       </nav>
-      <Link className="contact" href="/#contact">
+      <Link
+        className="contact"
+        href="/contact"
+        aria-current={current === "/contact" ? "page" : undefined}
+      >
         Contact ↗
       </Link>
     </header>
   );
 }
-export function Footer({ s, heading }: { s: Settings; heading: string }) {
+export function Footer({ s }: { s: Settings }) {
   const socials = [...(s.socials ?? [])];
   if (!s.onlyListedSocials) {
     for (const [platform, url] of [
@@ -43,42 +91,19 @@ export function Footer({ s, heading }: { s: Settings; heading: string }) {
     }
   }
   return (
-    <footer id="contact">
-      <div className="label">05 / Contact</div>
-      <h2>
-        {heading}
-        <span>.</span>
-      </h2>
-      {s.email && (
-        <>
-          <a href={"mailto:" + s.email}>{s.email} ↗</a>{" "}
-          <CopyEmail email={s.email} />
-        </>
-      )}
-      {s.phone && (
-        <p>
-          <a href={"tel:" + s.phone.replace(/[^+0-9]/g, "")}>{s.phone}</a>
-        </p>
-      )}
-      <div className="end">
-        <div id="socials">
-          {!!socials.length && <div className="label">Find me online</div>}
-          {socials.map(
-            (v, i) =>
-              v.url && (
-                <a
-                  key={i}
-                  href={v.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {v.platform || v.url} ↗
-                </a>
-              ),
-          )}
-        </div>
-        <a href="#top">Back to top ↑</a>
+    <footer className="end">
+      <div id="socials">
+        {!!socials.length && <div className="label">Find me online</div>}
+        {socials.map(
+          (v, i) =>
+            v.url && (
+              <a key={i} href={v.url} target="_blank" rel="noopener noreferrer">
+                {v.platform || v.url} ↗
+              </a>
+            ),
+        )}
       </div>
+      <a href="#top">Back to top ↑</a>
     </footer>
   );
 }

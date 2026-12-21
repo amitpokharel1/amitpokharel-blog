@@ -200,7 +200,7 @@ body:has(dialog[open]) {
     margin: 16px 0;
   }
   article a,
-  footer > a {
+  #contact > a {
     color: var(--blue);
   }
   summary {
@@ -236,7 +236,7 @@ body:has(dialog[open]) {
   footer {
     padding-bottom: 0;
   }
-  footer > a {
+  #contact > a {
     font-size: clamp(17px, 3vw, 32px);
   }
   .end {
@@ -736,9 +736,7 @@ body:has(dialog[open]) {
   text-transform: none;
   line-height: 1.04;
 }
-.reading .portfolio {
-  width: 100%;
-}
+
 .portfolio .intro p {
   max-width: 35ch;
 }
@@ -755,5 +753,72 @@ body:has(dialog[open]) {
 @media (prefers-reduced-motion: reduce) {
   html:has(.portfolio) {
     scroll-behavior: auto;
+  }
+}
+body > .portfolio {
+  margin-block: 0;
+}
+main.reading {
+  flex: 1;
+}
+.portfolio .site-header nav [aria-current="page"] {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+.portfolio .contact[aria-current="page"] {
+  color: white;
+  background: var(--blue);
+}
+.portfolio section:not(.hero) {
+  padding-block: clamp(40px, 5vw, 74px);
+}
+.portfolio section:last-child {
+  border-bottom: none;
+}
+.portfolio section:not(.hero) h1 {
+  font-size: clamp(48px, 6vw, 86px);
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+  margin: 18px 0 36px;
+  overflow-wrap: anywhere;
+}
+.portfolio footer.end {
+  margin-top: 0;
+  padding: 26px 0 36px;
+  border-bottom: 0;
+}
+.portfolio #contact > a {
+  font-size: clamp(17px, 3vw, 36px);
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+.portfolio #contact p a {
+  font-size: 21px;
+}
+.portfolio #publications a p {
+  font: 400 17px/1.55 Arial;
+  margin-bottom: 0;
+}
+.portfolio .lead-image {
+  max-height: 360px;
+  width: 100%;
+  object-fit: cover;
+  margin-bottom: 24px;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .portfolio #progress {
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes reading-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }

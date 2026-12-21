@@ -21,12 +21,19 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const post = await sanityFetch<Post>({ query: POST_QUERY, params: { slug } });
   if (!post) return { title: "Post not found" };
   return {
+    alternates: { canonical: "/posts/" + slug },
     title: post.title,
     description: post.excerpt,
     openGraph: {
       title: post.title,
       description: post.excerpt,
       type: "article",
+      url: "/posts/" + slug,
+      images: [
+        post.mainImage
+          ? urlFor(post.mainImage).width(1200).url()
+          : "/portrait.webp",
+      ],
       publishedTime: post.publishedAt,
     },
   };
@@ -39,7 +46,12 @@ export default async function PostPage({ params }: Params) {
   if (!post) notFound();
 
   const cover = post.mainImage
-    ? urlFor(post.mainImage).width(1800).height(1000).fit("crop").auto("format").url()
+    ? urlFor(post.mainImage)
+        .width(1800)
+        .height(1000)
+        .fit("crop")
+        .auto("format")
+        .url()
     : null;
 
   return (

@@ -18,3 +18,8 @@ Open [the homepage](http://localhost:3333/), [the blog](http://localhost:3333/bl
 
 The local checkout has its own ignored .env.local with public project ID and dataset. A fresh checkout needs those settings from the existing deployment. No write token is needed. Use Node.js with npm, run npm ci, then npm run build and npm run start -- -H 127.0.0.1 -p 3333. The homepage and Studio are served together. Use the existing deployment process only after review. Do not push to a deployment branch just to preview.
 
+## Multipage navigation
+
+Use the AP initials to return home. Work (/work) includes the demos, projects and testimonials. Videos (/videos) contains the YouTube player. Writing (/blog) lists posts and external articles, with individual posts at /posts/[slug]. About (/about) contains the biography and résumé. Contact (/contact) uses the email and phone fields. Social profiles appear in the shared footer. The old homepage section links redirect to their corresponding pages.
+
+The section heading controls in Site settings now edit the corresponding page headings.
