@@ -7,7 +7,7 @@ import { sanityFetch } from "@/sanity/lib/fetch";
 import {
   RECENT_POSTS_QUERY,
   RECENT_PROJECTS_QUERY,
-  type PostListItem,
+  type LatestWriting,
   type Project,
 } from "@/sanity/lib/queries";
 import { urlFor } from "@/sanity/lib/image";
@@ -41,7 +41,7 @@ function Shelf({
 export default async function Highlights() {
   const [{ videos, s, work, text }, posts, projects] = await Promise.all([
     portfolio(),
-    sanityFetch<PostListItem[]>({ query: RECENT_POSTS_QUERY }),
+    sanityFetch<LatestWriting[]>({ query: RECENT_POSTS_QUERY }),
     sanityFetch<Project[]>({ query: RECENT_PROJECTS_QUERY }),
   ]);
   const latest = [...videos]
@@ -71,22 +71,52 @@ export default async function Highlights() {
       <Shelf title="Latest Blog Posts" href="/blog">
         {posts?.length ? (
           <div className="teasers">
-            {posts.map((p) => (
-              <Link key={p._id} className="teaser" href={"/posts/" + p.slug}>
-                {p.mainImage && (
-                  <div className="cover">
-                    <img
-                      src={urlFor(p.mainImage).width(800).auto("format").url()}
-                      alt={p.mainImage.alt || ""}
-                      loading="lazy"
-                    />
-                  </div>
-                )}
-                {p.publishedAt && <small>{formatDate(p.publishedAt)}</small>}
-                <h3>{p.title}</h3>
-                {p.excerpt && <p>{p.excerpt}</p>}
-              </Link>
-            ))}
+            {posts.map((p) =>
+              p._type === "externalArticle" ? (
+                <a
+                  key={p._id}
+                  className="teaser offsite"
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <small>Published elsewhere</small>
+                  <h3>
+                    {p.title} <span aria-hidden="true">↗</span>
+                  </h3>
+                  <p>
+                    {p.publisher}
+                    {p.publishedAt && (
+                      <>
+                        {" "}
+                        ·{" "}
+                        <time dateTime={p.publishedAt}>
+                          {formatDate(p.publishedAt + "T00:00:00")}
+                        </time>
+                      </>
+                    )}
+                  </p>
+                </a>
+              ) : (
+                <Link key={p._id} className="teaser" href={"/posts/" + p.slug}>
+                  {p.mainImage && (
+                    <div className="cover">
+                      <img
+                        src={urlFor(p.mainImage)
+                          .width(800)
+                          .auto("format")
+                          .url()}
+                        alt={p.mainImage.alt || ""}
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+                  {p.publishedAt && <small>{formatDate(p.publishedAt)}</small>}
+                  <h3>{p.title}</h3>
+                  {p.excerpt && <p>{p.excerpt}</p>}
+                </Link>
+              ),
+            )}
           </div>
         ) : (
           <p>

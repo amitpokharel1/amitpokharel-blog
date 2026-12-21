@@ -12,8 +12,12 @@ export const POSTS_QUERY = defineQuery(`
 `);
 
 export const RECENT_POSTS_QUERY = defineQuery(`
-  *[_type == "post" && defined(slug.current)] | order(coalesce(publishedAt,_createdAt) desc)[0...3] {
-    _id, title, "slug": slug.current, excerpt, publishedAt, tags, mainImage
+  *[(_type == "post" && defined(slug.current)) ||
+    (_type == "externalArticle" && string::startsWith(url, "https://"))]
+  | order(coalesce(publishedAt, _createdAt) desc, _createdAt desc, _id asc)[0...3] {
+    _id, _type, title, publishedAt,
+    _type == "post" => { "slug": slug.current, excerpt, mainImage },
+    _type == "externalArticle" => { publisher, url }
   }
 `);
 
@@ -115,6 +119,10 @@ export type Settings = Partial<Record<keyof typeof copy, string>> & {
 
 export type Video = { title: string; url: string; publishedAt?: string };
 export type Article = Video & { publisher: string; publishedAt?: string };
+export type LatestWriting =
+  | (PostListItem & { _type: "post" })
+  | (Article & { _type: "externalArticle"; _id: string });
+
 export const MEDIA_QUERY = defineQuery(`{
  "gallery": *[_id=="gallery"][0]{videos[]{title,url,publishedAt}},
  "articles": *[_type=="externalArticle" && defined(url)] | order(publishedAt desc,_createdAt desc){title,url,publisher,publishedAt}

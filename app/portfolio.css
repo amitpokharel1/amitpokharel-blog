@@ -894,7 +894,7 @@ main.reading {
   border-radius: 50%;
   padding-left: 2px;
 }
-.portfolio .teaser:hover span {
+.portfolio .teaser:hover .cover span {
   background: var(--blue);
 }
 .portfolio .teaser:hover {
@@ -948,4 +948,12 @@ main.reading {
   .portfolio .samples .cover {
     grid-row: span 2;
   }
+}
+
+.portfolio .offsite:only-child {
+  grid-column: 1 / -1;
+  max-width: 56rem;
+}
+.portfolio .offsite h3 {
+  line-height: 1.45;
 }
