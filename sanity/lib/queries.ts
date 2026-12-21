@@ -1,3 +1,4 @@
+import type copy from "@/lib/copy.json";
 import { defineQuery } from "next-sanity";
 import type { PortableTextBlock } from "@portabletext/react";
 import type { SanityImageSource } from "@sanity/image-url";
@@ -48,7 +49,8 @@ export const SETTINGS_QUERY = defineQuery(`
   *[_type == "siteSettings"][0] {
     firstName, lastName, tagline, heroImage, cvUrl,
     aboutHeading, aboutBody, aboutImage, yearsOfExperience,
-    email, phone, location, socials
+    email, phone, location, socials, onlyListedSocials, hideDemos, weekly,
+    workHeading, presentingTitle, presentingDescription, prompterText, dataTitle, dataDescription, videoHeading, writingHeading, contactHeading
   }
 `);
 
@@ -89,7 +91,10 @@ export type Testimonial = {
 
 export type Social = { platform?: string; url?: string };
 
-export type Settings = {
+export type Settings = Partial<Record<keyof typeof copy, string>> & {
+  weekly?: number[];
+  hideDemos?: boolean;
+  onlyListedSocials?: boolean;
   firstName?: string;
   lastName?: string;
   tagline?: string;
@@ -104,3 +109,10 @@ export type Settings = {
   location?: string;
   socials?: Social[];
 };
+
+export type Video = { title: string; url: string };
+export type Article = Video & { publisher: string; publishedAt?: string };
+export const MEDIA_QUERY = defineQuery(`{
+ "gallery": *[_id=="gallery"][0]{videos[]{title,url}},
+ "articles": *[_type=="externalArticle" && defined(url)] | order(publishedAt desc,_createdAt desc){title,url,publisher,publishedAt}
+}`);

@@ -1,3 +1,4 @@
+import copy from "@/lib/copy.json";
 import { defineField, defineType } from "sanity";
 
 export const siteSettingsType = defineType({
@@ -5,11 +6,44 @@ export const siteSettingsType = defineType({
   title: "Site settings",
   type: "document",
   groups: [
+    { name: "sections", title: "Homepage & demos" },
     { name: "hero", title: "Hero" },
     { name: "about", title: "About" },
     { name: "contact", title: "Contact & social" },
   ],
   fields: [
+    defineField({
+      name: "weekly",
+      title: "Data demo – weekly registrations",
+      description:
+        "Add one count per week for a 100-seat event. Leave blank for the sample data.",
+      group: "sections",
+      type: "array",
+      validation: (r) => r.max(12),
+      of: [{ type: "number", validation: (r) => r.integer().min(0).max(100) }],
+    }),
+    ...Object.entries(copy).map(([name, placeholder]) =>
+      defineField({
+        name,
+        type: "text",
+        rows: 2,
+        group: "sections",
+        placeholder,
+      }),
+    ),
+    defineField({
+      name: "hideDemos",
+      type: "boolean",
+      group: "sections",
+      title: "Hide interactive demos",
+    }),
+    defineField({
+      name: "onlyListedSocials",
+      type: "boolean",
+      group: "contact",
+      title: "Only show the links listed below",
+      description: "Turn on to remove the default YouTube and Instagram links.",
+    }),
     // ---- Hero ----
     defineField({
       name: "firstName",
@@ -46,7 +80,8 @@ export const siteSettingsType = defineType({
       title: "CV link",
       type: "url",
       group: "hero",
-      description: "Link to your CV (upload it to Drive and paste the share link).",
+      description:
+        "Link to your CV (upload it to Drive and paste the share link).",
     }),
 
     // ---- About ----

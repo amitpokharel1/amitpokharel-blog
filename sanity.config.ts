@@ -32,6 +32,18 @@ export default defineConfig({
                   .documentId("siteSettings")
                   .title("Site settings"),
               ),
+            S.listItem()
+              .title("YouTube gallery")
+              .id("gallery")
+              .child(
+                S.document()
+                  .schemaType("gallery")
+                  .documentId("gallery")
+                  .title("YouTube gallery"),
+              ),
+            S.documentTypeListItem("externalArticle").title(
+              "Published elsewhere",
+            ),
             S.divider(),
             S.documentTypeListItem("post").title("Blog posts"),
             S.documentTypeListItem("project").title("Projects"),

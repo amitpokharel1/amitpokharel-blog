@@ -1,0 +1,19 @@
+import type { Article } from "@/sanity/lib/queries";
+export function Elsewhere({ items }: { items: Article[] }) {
+  const articles = items.filter((a) => a.url?.startsWith("https://"));
+  return (
+    <div id="elsewhere">
+      <h3>Published elsewhere</h3>
+      <div className="publications">
+        {articles.map((a, i) => (
+          <a key={i} href={a.url} target="_blank" rel="noopener noreferrer">
+            <small>{a.publisher}</small>
+            <strong>{a.title}</strong>
+            <span>↗</span>
+          </a>
+        ))}
+        {!articles.length && <p>No external articles listed yet.</p>}
+      </div>
+    </div>
+  );
+}
