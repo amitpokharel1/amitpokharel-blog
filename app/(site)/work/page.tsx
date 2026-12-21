@@ -46,7 +46,7 @@ export default async function Work() {
             <h3>Selected projects</h3>
             <div className="entries">
               {projects.map((p) => (
-                <div key={p._id}>
+                <div key={p._id} id={"project-" + p._id}>
                   {p.image && (
                     <img
                       loading="lazy"

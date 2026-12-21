@@ -21,11 +21,6 @@ export default async function Contact() {
             <CopyEmail email={s.email} />
           </>
         )}
-        {s.phone && (
-          <p>
-            <a href={"tel:" + s.phone.replace(/[^+0-9]/g, "")}>{s.phone}</a>
-          </p>
-        )}
         {s.location && <p>{s.location}</p>}
       </section>
     </div>

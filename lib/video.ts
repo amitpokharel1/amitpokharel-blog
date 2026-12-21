@@ -1,4 +1,5 @@
-﻿export function videoID(value: string) {
+import defaults from "./gallery.json";
+export function videoID(value: string) {
   try {
     const u = new URL(value);
     if (u.protocol !== "https:" || u.username || u.password) return;
@@ -15,4 +16,11 @@
   } catch {
     return;
   }
+}
+
+export function thumbnail(url: string) {
+  const id = videoID(url);
+  return defaults.some((d) => videoID(d.url) === id)
+    ? "/" + id + ".jpg"
+    : "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
 }

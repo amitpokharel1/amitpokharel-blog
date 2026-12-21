@@ -40,16 +40,6 @@ export function SiteFooter({ settings }: { settings: Settings | null }) {
                   </a>
                 </li>
               ) : null}
-              {settings?.phone ? (
-                <li>
-                  <a
-                    href={`tel:${settings.phone.replace(/\s+/g, "")}`}
-                    className="transition-colors hover:text-signal"
-                  >
-                    {settings.phone}
-                  </a>
-                </li>
-              ) : null}
               {settings?.location ? <li>{settings.location}</li> : null}
             </ul>
           </div>

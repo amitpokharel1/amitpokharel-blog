@@ -6,6 +6,13 @@ export const projectType = defineType({
   type: "document",
   fields: [
     defineField({
+      name: "publishedAt",
+      title: "Project date",
+      type: "datetime",
+      description:
+        "Used for the homepage. Leave blank to use the creation date.",
+    }),
+    defineField({
       name: "title",
       title: "Title",
       type: "string",

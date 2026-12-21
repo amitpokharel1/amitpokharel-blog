@@ -23,7 +23,7 @@ export const portfolio = cache(async () => {
     }),
   ]);
   const s = settings ?? {};
-  const videos = (
+  const videos:Video[] = (
     media?.gallery ? (media.gallery.videos ?? []) : initialVideos
   ).filter((v) => v.title && videoID(v.url));
   return {

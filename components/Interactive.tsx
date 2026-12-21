@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import type { Video, PostListItem } from "@/sanity/lib/queries";
 import { videoID } from "@/lib/video";
-import defaults from "@/lib/gallery.json";
+import { thumbnail } from "@/lib/video";
 import Link from "next/link";
 
 export function Clock() {
@@ -60,16 +60,17 @@ export function Portrait({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-export function Gallery({ videos }: { videos: Video[] }) {
-  const [index, select] = useState(0),
+export function Gallery({
+  videos,
+  initialIndex,
+}: {
+  videos: Video[];
+  initialIndex: number;
+}) {
+  const [index, select] = useState(initialIndex),
     [playing, play] = useState(false);
   const screen = useRef<HTMLDivElement>(null);
-  function thumb(v: Video) {
-    const id = videoID(v.url);
-    return defaults.some((d) => videoID(d.url) === id)
-      ? "/" + id + ".jpg"
-      : "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
-  }
+
   const v = videos[index] || videos[0];
   if (!v) return null;
   return (
@@ -90,7 +91,7 @@ export function Gallery({ videos }: { videos: Video[] }) {
             />
           ) : (
             <button aria-label={"Play " + v.title} onClick={() => play(true)}>
-              <img alt="" src={thumb(v)} />
+              <img alt="" src={thumbnail(v.url)} />
               <span>▶</span>
             </button>
           )}
@@ -111,7 +112,7 @@ export function Gallery({ videos }: { videos: Video[] }) {
               screen.current?.scrollIntoView({ block: "nearest" });
             }}
           >
-            <img src={thumb(item)} alt="" />
+            <img src={thumbnail(item.url)} alt="" />
             <strong>{item.title}</strong>
           </button>
         ))}
@@ -306,7 +307,7 @@ export function Demo({
   const action = script ? "Try the teleprompter" : "Explore a data story";
   const heading = script ? "Take the mic" : "Do we need a bigger room?";
   return (
-    <article>
+    <article id={script ? "teleprompter" : "data-demo"}>
       <button className="poster" onClick={launch} aria-label={action}>
         <img alt="" src={script ? "/mic.svg" : "/graph.svg"} />
       </button>

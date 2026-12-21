@@ -9,7 +9,7 @@ Open [the homepage](http://localhost:3333/), [the blog](http://localhost:3333/bl
 - **Site settings → Hero** controls the name, tagline, portrait and CV link.
 - **Homepage & demos** controls section headings, work descriptions, teleprompter text, weekly registration counts for the 100-seat example and demo visibility. Blank text fields use the defaults shown as placeholders.
 - **About** controls the heading, photo, rich text and experience. The original template heading displays as “Behind the mic” until replaced. Local portraits and introductory text fill missing fields.
-- **Contact & social** controls email, phone, location and social profiles. The clock uses Nepal time. Enable “Only show the links listed below” to disable the default YouTube and Instagram links.
+- **Contact & social** controls email, location and social profiles. The clock uses Nepal time. Enable “Only show the links listed below” to disable the default YouTube and Instagram links.
 - **YouTube gallery** starts with four videos. Paste individual HTTPS video links, edit titles and drag to reorder. Publish an empty list to hide the gallery. Removing the entire gallery document restores the starter list.
 - **Published elsewhere** takes one document per article with a title, publication, HTTPS link and optional publication date. Links open the original article in a separate tab. No copies are imported.
 - **Blog posts** uses the original slugs and rich text editor. Tags appear as filters. **Projects** and **Testimonials** appear when published.
@@ -20,6 +20,8 @@ The local checkout has its own ignored .env.local with public project ID and dat
 
 ## Multipage navigation
 
-Use the AP initials to return home. Work (/work) includes the demos, projects and testimonials. Videos (/videos) contains the YouTube player. Writing (/blog) lists posts and external articles, with individual posts at /posts/[slug]. About (/about) contains the biography and résumé. Contact (/contact) uses the email and phone fields. Social profiles appear in the shared footer. The old homepage section links redirect to their corresponding pages.
+Use the AP initials to return home. Work (/work) includes the demos, projects and testimonials. Videos (/videos) contains the YouTube player. Writing (/blog) lists posts and external articles, with individual posts at /posts/[slug]. About (/about) contains the biography and résumé. Contact (/contact) uses the email and location fields. Social profiles appear in the shared footer. The old homepage section links redirect to their corresponding pages.
 
 The section heading controls in Site settings now edit the corresponding page headings.
+
+The homepage previews up to three items per section. Add upload dates in YouTube gallery for chronological order, or keep the newest undated videos at the top. Project dates default to creation time. The interactive demos appear until projects are published. The public site does not fetch the phone field.

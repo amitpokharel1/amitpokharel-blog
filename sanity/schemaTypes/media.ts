@@ -24,6 +24,13 @@ export const gallery = defineType({
           title: "Video",
           fields: [
             defineField({
+              name: "publishedAt",
+              title: "Upload date",
+              type: "date",
+              description:
+                "The homepage shows dated videos first, newest first. Undated videos follow gallery order.",
+            }),
+            defineField({
               name: "title",
               type: "string",
               validation: (r) => r.required(),

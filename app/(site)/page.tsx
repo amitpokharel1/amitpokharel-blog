@@ -1,3 +1,4 @@
+import Highlights from "@/components/Highlights";
 import { portfolio, pageInfo } from "@/lib/portfolio";
 import { urlFor } from "@/sanity/lib/image";
 import Link from "next/link";
@@ -43,6 +44,7 @@ export default async function Home() {
           alt={s.heroImage?.alt || first + " " + last}
         />
       </section>
+      <Highlights />
     </div>
   );
 }

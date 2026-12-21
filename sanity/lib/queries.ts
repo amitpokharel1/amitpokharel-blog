@@ -12,7 +12,7 @@ export const POSTS_QUERY = defineQuery(`
 `);
 
 export const RECENT_POSTS_QUERY = defineQuery(`
-  *[_type == "post" && defined(slug.current)] | order(publishedAt desc)[0...3] {
+  *[_type == "post" && defined(slug.current)] | order(coalesce(publishedAt,_createdAt) desc)[0...3] {
     _id, title, "slug": slug.current, excerpt, publishedAt, tags, mainImage
   }
 `);
@@ -28,6 +28,10 @@ export const SLUGS_QUERY = defineQuery(`
 `);
 
 /* ---------------- Projects ---------------- */
+
+export const RECENT_PROJECTS_QUERY = defineQuery(
+  `*[_type == "project"] | order(coalesce(publishedAt,_createdAt) desc,_createdAt desc)[0...3]{_id,title,category,image,description}`,
+);
 
 export const PROJECTS_QUERY = defineQuery(`
   *[_type == "project"] | order(order asc, _createdAt desc) {
@@ -49,7 +53,7 @@ export const SETTINGS_QUERY = defineQuery(`
   *[_type == "siteSettings"][0] {
     firstName, lastName, tagline, heroImage, cvUrl,
     aboutHeading, aboutBody, aboutImage, yearsOfExperience,
-    email, phone, location, socials, onlyListedSocials, hideDemos, weekly,
+    email, location, socials, onlyListedSocials, hideDemos, weekly,
     workHeading, presentingTitle, presentingDescription, prompterText, dataTitle, dataDescription, videoHeading, writingHeading, contactHeading
   }
 `);
@@ -105,14 +109,13 @@ export type Settings = Partial<Record<keyof typeof copy, string>> & {
   aboutImage?: SanityImage;
   yearsOfExperience?: number;
   email?: string;
-  phone?: string;
   location?: string;
   socials?: Social[];
 };
 
-export type Video = { title: string; url: string };
+export type Video = { title: string; url: string; publishedAt?: string };
 export type Article = Video & { publisher: string; publishedAt?: string };
 export const MEDIA_QUERY = defineQuery(`{
- "gallery": *[_id=="gallery"][0]{videos[]{title,url}},
+ "gallery": *[_id=="gallery"][0]{videos[]{title,url,publishedAt}},
  "articles": *[_type=="externalArticle" && defined(url)] | order(publishedAt desc,_createdAt desc){title,url,publisher,publishedAt}
 }`);
